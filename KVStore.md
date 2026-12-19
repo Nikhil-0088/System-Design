@@ -54,8 +54,7 @@ For optimal storage we wil do level compaction: meaning if a key is found in 2 S
 2. Reads: Clients sends a GET call, coordinator find the corresponding replicas ( on the consistent hashing ring) of this key using the hash and then fans out the get request to all N replicaes of that Key, the follwing are the possibilities:
 i. We get replies from R ( read quorum) number of replcas and all match , we return that value
 ii. We get replies from R replicas and all do not matychm we send the latest vector clock output and send a read repair request to relicas that are lagging
-iii. We get replies from R replicas and they return siblings ( different values, but same vector clock-->), we return all the the client and wait for what kind of merge stratergy to use ( reply from client) and then merge the siblings, in case the number of siblings> certain threshold( lets say 10 ), we will fall back to LWW ( latest write wins) merge straterhy and merge the siblings.
-
+iii. We get replies from R replicas and they return siblings ( different values, but same vector clock), we return all the the client, so the client can merge them application-side.
 The other part of read is how each replica searches the key: search in memtable--> if not found search throughthe SSTables, skip the SSTables thgat blomm filters highlight fo sure not to find the value.
 
 3. anti-entropy repair: a process with create Merkle tree between 2 replicas sharing different keys,
