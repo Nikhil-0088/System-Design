@@ -1,7 +1,7 @@
 https://systemdesignsimulator.org/designs/kv-store --> read again and understand things that were missed previously
 
 **Question**
-1. Design a always writable , hortizintally sclaaed Key value store with , tunable consistency: N replicas, configirauble W/R quourms, *vector-clock configuration, gossip membership, ant-entropy repair.
+1. Design a always writable , hortizintally sclaaed Key value store with , tunable consistency: N replicas, configirauble W/R quourms, *vector-clock configuration, gossip membership, anti-entropy repair.
 
 additional notes: used for any workload that reads and write snigle values by a primary key at massive scale.
 eg: session stores, shopping cart, leaderboard., Nteflix used cassndra ( KV store) for streaming-session state.
