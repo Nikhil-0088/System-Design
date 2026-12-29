@@ -31,3 +31,4 @@ for all these 3rd party they have differetn retries, differens emnatics, but we 
 
 6. Campaign broadcasts go through a separate fan-out service that reads a recipient list from object storage and drips into the same per-channel queues at a controlled rate, so transactional latency is not starved by marketing blasts.
 
+![alt text](../images/notification-service.png)
