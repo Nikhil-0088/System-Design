@@ -1,3 +1,4 @@
+package SystemAlgorithms;
 // Bloom filter tells with certaniity if a key is absent in a set and with a controlled probability tht a key might be present in the set
 // it is a m bit array that uses K independent hash functions, for proper tuning of m and k WRT n (number of elements to be inserted)
 // you can hit a 1% false positive rate at around 10 bits per key
@@ -72,8 +73,10 @@ public class  BloomFilter<T>{
         x ^= x >>> 33; return x;
     }
 
+
+    public static void main(){
+
 }
 
-public static void main(){
-
 }
+
